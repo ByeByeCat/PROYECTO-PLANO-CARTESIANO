@@ -120,6 +120,68 @@ def existe_triangulo_acutangulo(lista):
 
 
 # ---------------------------------------------------------------
+# Algoritmos del punto 3 (cuantas figuras de cada tipo se pueden formar)
+# Un conjunto de 4 puntos forma a lo sumo un rectangulo (o cuadrado) y
+# un conjunto de 3 puntos forma a lo sumo un triangulo, asi que basta
+# contar los subconjuntos que cumplen la propiedad.
+# ---------------------------------------------------------------
+
+def contar_rectangulos(lista):
+    """Cuenta los rectangulos (los cuadrados cuentan como rectangulos)."""
+    n = len(lista)
+    contador = 0
+    for i in range(0, n - 3):
+        for j in range(i + 1, n - 2):
+            for k in range(j + 1, n - 1):
+                for l in range(k + 1, n):
+                    if es_rectangulo_4(lista[i], lista[j], lista[k], lista[l]):
+                        contador = contador + 1
+    return contador
+
+
+def contar_cuadrados(lista):
+    n = len(lista)
+    contador = 0
+    for i in range(0, n - 3):
+        for j in range(i + 1, n - 2):
+            for k in range(j + 1, n - 1):
+                for l in range(k + 1, n):
+                    if es_cuadrado_4(lista[i], lista[j], lista[k], lista[l]):
+                        contador = contador + 1
+    return contador
+
+
+def contar_triangulos_rectangulos(lista):
+    n = len(lista)
+    contador = 0
+    for i in range(0, n - 2):
+        for j in range(i + 1, n - 1):
+            for k in range(j + 1, n):
+                if es_triangulo_rectangulo(lista[i], lista[j], lista[k]):
+                    contador = contador + 1
+    return contador
+
+
+def contar_triangulos_acutangulos(lista):
+    n = len(lista)
+    contador = 0
+    for i in range(0, n - 2):
+        for j in range(i + 1, n - 1):
+            for k in range(j + 1, n):
+                if es_triangulo_acutangulo(lista[i], lista[j], lista[k]):
+                    contador = contador + 1
+    return contador
+
+
+def contar_figuras(lista):
+    """Retorna (rectangulos, cuadrados, t_acutangulos, t_rectangulos)."""
+    return (contar_rectangulos(lista),
+            contar_cuadrados(lista),
+            contar_triangulos_acutangulos(lista),
+            contar_triangulos_rectangulos(lista))
+
+
+# ---------------------------------------------------------------
 # Prueba rapida
 # ---------------------------------------------------------------
 if __name__ == "__main__":
@@ -127,9 +189,10 @@ if __name__ == "__main__":
 
     numero = 1
     for lista in LISTAS_DE_PUNTOS:
+        r, c, ta, tr = contar_figuras(lista)
         print("Lista", numero, lista)
-        print("  Rectangulo:          ", existe_rectangulo(lista))
-        print("  Cuadrado:            ", existe_cuadrado(lista))
-        print("  Triangulo acutangulo:", existe_triangulo_acutangulo(lista))
-        print("  Triangulo rectangulo:", existe_triangulo_rectangulo(lista))
+        print("  Rectangulo:          ", existe_rectangulo(lista), "->", r)
+        print("  Cuadrado:            ", existe_cuadrado(lista), "->", c)
+        print("  Triangulo acutangulo:", existe_triangulo_acutangulo(lista), "->", ta)
+        print("  Triangulo rectangulo:", existe_triangulo_rectangulo(lista), "->", tr)
         numero = numero + 1
