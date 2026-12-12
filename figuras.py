@@ -182,6 +182,88 @@ def contar_figuras(lista):
 
 
 # ---------------------------------------------------------------
+# Algoritmos del punto 5 (obtener las figuras para poder dibujarlas)
+# Cada figura es un diccionario {"tipo": nombre, "puntos": [vertices]}.
+# Los vertices de rectangulos y cuadrados quedan en orden de recorrido
+# (A-B-C-D), asi se pueden unir con lineas consecutivas.
+# ---------------------------------------------------------------
+
+def ordenar_rectangulo(p0, p1, p2, p3):
+    """Retorna los 4 puntos en orden de recorrido si forman un rectangulo,
+    o None si no lo forman."""
+    if es_rectangulo_ordenado(p0, p1, p2, p3):
+        return [p0, p1, p2, p3]
+    if es_rectangulo_ordenado(p0, p1, p3, p2):
+        return [p0, p1, p3, p2]
+    if es_rectangulo_ordenado(p0, p2, p1, p3):
+        return [p0, p2, p1, p3]
+    return None
+
+
+def ordenar_cuadrado(p0, p1, p2, p3):
+    """Igual que ordenar_rectangulo, pero para cuadrados."""
+    if es_cuadrado_ordenado(p0, p1, p2, p3):
+        return [p0, p1, p2, p3]
+    if es_cuadrado_ordenado(p0, p1, p3, p2):
+        return [p0, p1, p3, p2]
+    if es_cuadrado_ordenado(p0, p2, p1, p3):
+        return [p0, p2, p1, p3]
+    return None
+
+
+def listar_rectangulos(lista):
+    n = len(lista)
+    figuras = []
+    for i in range(0, n - 3):
+        for j in range(i + 1, n - 2):
+            for k in range(j + 1, n - 1):
+                for l in range(k + 1, n):
+                    orden = ordenar_rectangulo(lista[i], lista[j],
+                                               lista[k], lista[l])
+                    if orden is not None:
+                        figuras.append({"tipo": "Rectángulo", "puntos": orden})
+    return figuras
+
+
+def listar_cuadrados(lista):
+    n = len(lista)
+    figuras = []
+    for i in range(0, n - 3):
+        for j in range(i + 1, n - 2):
+            for k in range(j + 1, n - 1):
+                for l in range(k + 1, n):
+                    orden = ordenar_cuadrado(lista[i], lista[j],
+                                             lista[k], lista[l])
+                    if orden is not None:
+                        figuras.append({"tipo": "Cuadrado", "puntos": orden})
+    return figuras
+
+
+def listar_triangulos_rectangulos(lista):
+    n = len(lista)
+    figuras = []
+    for i in range(0, n - 2):
+        for j in range(i + 1, n - 1):
+            for k in range(j + 1, n):
+                if es_triangulo_rectangulo(lista[i], lista[j], lista[k]):
+                    figuras.append({"tipo": "Triángulo rectángulo",
+                                    "puntos": [lista[i], lista[j], lista[k]]})
+    return figuras
+
+
+def listar_triangulos_acutangulos(lista):
+    n = len(lista)
+    figuras = []
+    for i in range(0, n - 2):
+        for j in range(i + 1, n - 1):
+            for k in range(j + 1, n):
+                if es_triangulo_acutangulo(lista[i], lista[j], lista[k]):
+                    figuras.append({"tipo": "Triángulo acutángulo",
+                                    "puntos": [lista[i], lista[j], lista[k]]})
+    return figuras
+
+
+# ---------------------------------------------------------------
 # Prueba rapida
 # ---------------------------------------------------------------
 if __name__ == "__main__":
