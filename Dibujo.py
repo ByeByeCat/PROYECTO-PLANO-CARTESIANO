@@ -104,6 +104,33 @@ def dibujar_plano_y_puntos(canvas, lista):
     return escala
 
 
+# Color de las lineas de cada tipo de figura (los puntos siguen en rojo)
+COLORES = {
+    "Rectángulo": "blue",
+    "Cuadrado": "green",
+    "Triángulo acutángulo": "orange",
+    "Triángulo rectángulo": "purple",
+}
+
+
+def dibujar_figura(canvas, puntos, escala, color):
+    """Une con lineas los vertices consecutivos y cierra la figura
+    (ultimo vertice con el primero). Costo: O(v), con v = 3 o 4 -> O(1)."""
+    v = len(puntos)
+    for i in range(0, v):
+        x1, y1 = a_pixel(puntos[i][0], puntos[i][1], escala)
+        j = (i + 1) % v
+        x2, y2 = a_pixel(puntos[j][0], puntos[j][1], escala)
+        canvas.create_line(x1, y1, x2, y2, fill=color, width=2)
+
+
+def dibujar_figuras(canvas, figuras, escala):
+    """Dibuja todas las figuras de la lista. Costo: O(f), con f figuras."""
+    for figura in figuras:
+        dibujar_figura(canvas, figura["puntos"], escala,
+                       COLORES[figura["tipo"]])
+
+
 def mostrar_puntos(lista, titulo="Puntos"):
     """Abre una ventana con el plano y los puntos de la lista."""
     ventana = tk.Tk()
