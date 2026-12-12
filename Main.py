@@ -1,8 +1,9 @@
 # main.py
-# Programa principal. Por ahora cubre los puntos 4 y 5:
-#   - menu para escoger la lista de puntos y el conjunto de figuras
-#   - dibujo del plano, los puntos y las figuras escogidas
-# (el punto 6 se agregara aqui: areas, identificadores y ordenamiento)
+# Programa principal:
+#   - menu para escoger la lista de puntos y el conjunto de figuras (punto 5)
+#   - dibujo del plano, los puntos y las figuras escogidas (puntos 4 y 5)
+#   - listado de las figuras de la lista con identificador, area y puntos,
+#     ordenado de menor a mayor area (punto 6)
 
 import tkinter as tk
 
@@ -11,6 +12,7 @@ from figuras import (listar_rectangulos, listar_cuadrados,
                      listar_triangulos_acutangulos,
                      listar_triangulos_rectangulos)
 from dibujo import TAM, dibujar_plano_y_puntos, dibujar_figuras
+from areas import figuras_ordenadas_por_area, formatear_registro
 
 # Opciones del menu de figuras (el indice es el valor de la opcion)
 OPCIONES = [
@@ -48,6 +50,26 @@ def dibujar_seleccion(canvas, lista, opcion):
     return len(figuras)
 
 
+def mostrar_areas(raiz, lista, numero):
+    """Abre una ventana con todas las figuras de la lista (identificador,
+    tipo, area y puntos), ordenadas de menor a mayor area."""
+    registros = figuras_ordenadas_por_area(lista)
+    ventana = tk.Toplevel(raiz)
+    ventana.title("Lista " + str(numero) + ": figuras ordenadas por área")
+    texto = tk.Text(ventana, width=90, height=20, font=("Courier", 10))
+    barra = tk.Scrollbar(ventana, command=texto.yview)
+    texto.config(yscrollcommand=barra.set)
+    barra.pack(side="right", fill="y")
+    texto.pack(side="left", fill="both", expand=True)
+    texto.insert("end", "Lista " + str(numero) + ": " + str(len(registros)) +
+                 " figuras, de menor a mayor área\n\n")
+    if len(registros) == 0:
+        texto.insert("end", "No se puede formar ninguna figura.\n")
+    for r in registros:
+        texto.insert("end", formatear_registro(r) + "\n")
+    texto.config(state="disabled")
+
+
 def iniciar():
     raiz = tk.Tk()
     raiz.title("Plano cartesiano y figuras")
@@ -79,6 +101,11 @@ def iniciar():
         tk.Radiobutton(panel, text=OPCIONES[i], variable=var_opcion,
                        value=i, command=redibujar).pack(anchor="w")
 
+    tk.Label(panel, text="").pack()
+    tk.Button(panel, text="Ver áreas ordenadas",
+              command=lambda: mostrar_areas(
+                  raiz, LISTAS_DE_PUNTOS[var_lista.get()],
+                  var_lista.get() + 1)).pack(anchor="w")
     tk.Label(panel, text="").pack()
     etiqueta_info.pack(anchor="w")
 
