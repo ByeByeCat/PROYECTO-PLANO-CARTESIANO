@@ -2,7 +2,7 @@
 
 **Plano cartesiano y figuras geométricas**
 
-Estudiante: Bryan (completar nombre completo), Tecnología en Desarrollo de Software, Universidad del Valle
+Estudiante: Bryan Steven Ospina, Ingeniería en Sistemas, Universidad del Valle
 
 Profesor: Julián Andrés Rodas Laverde
 
